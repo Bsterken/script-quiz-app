@@ -69,6 +69,7 @@ startButton.addEventListener("click", function() {
 
 
 
+<<<<<<< Updated upstream
 // Game variables
 let playerName = "";
 let currentIndex = 0;
@@ -78,3 +79,56 @@ let streak = 0;
 let bestScore = 0;
 let answered = false;
 let results = [];
+=======
+        // Only continue if the player has answered
+        if (!answered) {
+                return;
+        }
+        currentIndex++;
+        answered = false;
+
+        // Check if there are more questions
+        if (currentIndex < questions.length) {
+                showQuestion();
+        }
+        else {
+                // End of quiz
+                quizScreen.classList.add("hidden");
+                document.getElementById("result-screen").classList.remove("hidden");
+                document.getElementById("result").textContent =
+                    playerName + ", your final score is " + score + " points!";
+                if (score > bestScore) {
+                        bestScore = score;
+                }
+                document.getElementById("best-score").textContent =
+                    "Best score: " + bestScore;
+
+                // Show the answers
+                const answersList = document.getElementById("answers-list");
+                answersList.innerHTML = "";
+
+                for (let i = 0; i < questions.length; i++) {
+                        let li = document.createElement("li");
+
+                        li.textContent = questions[i] + " - " +
+                            (results[i] ? "Correct" : "Wrong");
+
+                        answersList.appendChild(li);
+                }
+        }
+});
+// Play again button
+document.getElementById("again-button").addEventListener("click", function() {
+        currentIndex = 0;
+        correctCount = 0;
+        score = 0;
+        streak = 0;
+        answered = false;
+        results = [];
+        startScreen.classList.remove("hidden");
+        document.getElementById("result-screen").classList.add("hidden");
+        nameInput.value = "";
+        startMessage.textContent = "";
+        title.textContent = "True or False quiz";
+});
+>>>>>>> Stashed changes
