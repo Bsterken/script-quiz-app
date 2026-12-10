@@ -1,4 +1,4 @@
-﻿const Fact =
+﻿const questions =
     [
             "A small pine tree can grow in lungs of a human",
             "Cows have best friends",
@@ -9,7 +9,7 @@
             "There is a species of jellyfish that can survive being frozen solid and then return to life by warming back up",
             "The Eiffel Tower can become shorter during winter",
     ];
-const anwsers =
+const answers =
     [
             "False",
             "true",
@@ -30,12 +30,6 @@ let bestScore = 0;
 let answered = false;
 let results = [];
 
-<<<<<<< Updated upstream
-
-
-
-
-=======
 // HTML elements
 const startButton = document.getElementById("start-button");
 const nameInput = document.getElementById("name-input");
@@ -61,26 +55,21 @@ function showQuestion() {
 
 // Start button
 startButton.addEventListener("click", function() {
->>>>>>> Stashed changes
 
+        // Check if the player entered a name
+        if (nameInput.value.trim() === "") {
+                startMessage.textContent = "Please enter your name.";
+        }
+        else {
+                playerName = nameInput.value;
 
+                // Change the title
+                title.textContent = "Good luck, " + playerName + "!";
 
+                // Hide start screen and show quiz screen
+                startScreen.classList.add("hidden");
+                quizScreen.classList.remove("hidden");
 
-<<<<<<< Updated upstream
-
-
-
-
-
-
-
-
-
-
-
-
-
-=======
                 // Show the first question
                 showQuestion();
         }
@@ -89,7 +78,6 @@ startButton.addEventListener("click", function() {
 function isCorrect(userAnswer, correctAnswer) {
         return userAnswer.toLowerCase() === correctAnswer.toLowerCase();
 }
->>>>>>> Stashed changes
 
 // Check the player's answer
 function checkAnswer(userAnswer) {
@@ -111,7 +99,6 @@ function checkAnswer(userAnswer) {
                 else {
                         feedback.textContent = "Correct! +10";
                 }
-
                 feedback.className = "correct";
         }
         else {
@@ -152,7 +139,6 @@ document.getElementById("next-button").addEventListener("click", function() {
                 // End of quiz
                 quizScreen.classList.add("hidden");
                 document.getElementById("result-screen").classList.remove("hidden");
-
                 document.getElementById("result").textContent =
                     playerName + ", your final score is " + score + " points!";
                 if (score > bestScore) {
@@ -167,16 +153,16 @@ document.getElementById("next-button").addEventListener("click", function() {
 
                 for (let i = 0; i < questions.length; i++) {
                         let li = document.createElement("li");
+
                         li.textContent = questions[i] + " - " +
                             (results[i] ? "Correct" : "Wrong");
+
                         answersList.appendChild(li);
                 }
         }
 });
-
 // Play again button
 document.getElementById("again-button").addEventListener("click", function() {
-
         currentIndex = 0;
         correctCount = 0;
         score = 0;
