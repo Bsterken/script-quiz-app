@@ -169,8 +169,8 @@ document.getElementById("again-button").addEventListener("click", function() {
         streak = 0;
         answered = false;
         results = [];
-        resultScreen.classList.add("hidden");
         startScreen.classList.remove("hidden");
+        document.getElementById("result-screen").classList.add("hidden");
         nameInput.value = "";
         startMessage.textContent = "";
         title.textContent = "True or False quiz";
